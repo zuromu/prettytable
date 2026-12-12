@@ -890,7 +890,10 @@ class TestEmptyTable:
         table = PrettyTable()
         table.field_names = CITY_DATA_HEADER
 
-        assert table.get_string(border=False, print_empty=True) == ""
+        assert table.get_string(border=False, print_empty=True).strip() == "  ".join(
+            CITY_DATA_HEADER
+        )
+        assert table.get_string(border=False, header=False, print_empty=True) == ""
 
 
 class TestSlicing:
