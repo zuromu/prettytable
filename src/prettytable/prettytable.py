@@ -724,7 +724,8 @@ class PrettyTable:
             return
         try:
             assert isinstance(val, str)
-            assert val.isdigit()
+            width = val.lstrip("+- #")
+            assert width == "" or width.isdigit()
         except AssertionError:
             msg = f"Invalid value for {name}. Must be an integer format string."
             raise ValueError(msg)
@@ -737,7 +738,8 @@ class PrettyTable:
             assert "." in val
             bits = val.split(".")
             assert len(bits) <= 2
-            assert bits[0] == "" or bits[0].isdigit()
+            width = bits[0].lstrip("+- #")
+            assert width == "" or width.isdigit()
             assert (
                 bits[1] == ""
                 or bits[1].isdigit()

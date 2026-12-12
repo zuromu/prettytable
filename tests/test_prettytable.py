@@ -1000,6 +1000,30 @@ class TestFloatFormat:
         assert "001.41" in string
 
 
+class TestFormatFlags:
+    def test_int_format_accepts_sign_flag(self) -> None:
+        table = PrettyTable(["Value"])
+        table.add_row([7])
+        table.int_format = "+"
+        assert "+7" in table.get_string()
+
+    def test_float_format_accepts_sign_flag(self) -> None:
+        table = PrettyTable(["Value"])
+        table.add_row([7.0])
+        table.float_format = "+.0"
+        assert "+7" in table.get_string()
+
+    def test_int_format_still_rejects_text(self) -> None:
+        table = PrettyTable(["Value"])
+        with pytest.raises(ValueError, match="Invalid value for int_format"):
+            table.int_format = "s"
+
+    def test_float_format_still_rejects_text(self) -> None:
+        table = PrettyTable(["Value"])
+        with pytest.raises(ValueError, match="Invalid value for float_format"):
+            table.float_format = "s"
+
+
 class TestColumnFormattingfromDict:
     def test_set_align_format(self, city_data: PrettyTable) -> None:
         city_data.align = {"Annual Rainfall": "r"}
