@@ -2587,7 +2587,14 @@ class PrettyTable:
         in get_string() can be used via kwargs."""
         pages: list[str] = []
         kwargs["start"] = kwargs.get("start", 0)
-        true_end = kwargs.get("end", self.rowcount)
+        row_filter = kwargs.get("row_filter", self._row_filter)
+        oldsortslice = kwargs.get("oldsortslice", self._oldsortslice)
+        rowcount = (
+            sum(1 for row in self._rows if row_filter(row))
+            if not oldsortslice
+            else self.rowcount
+        )
+        true_end = kwargs.get("end", rowcount)
         while True:
             kwargs["end"] = min(kwargs["start"] + page_length, true_end)
             pages.append(self.get_string(**kwargs))
