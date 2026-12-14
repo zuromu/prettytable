@@ -2030,6 +2030,8 @@ class PrettyTable:
     ##############################
 
     def _format_value(self, field: str, value: Any) -> str:
+        if value is None and (none_format := self._none_format.get(field)) is not None:
+            return none_format
         if isinstance(value, int) and field in self._int_format:
             return (f"%{self._int_format[field]}d") % value
         elif isinstance(value, float) and field in self._float_format:
@@ -2074,11 +2076,6 @@ class PrettyTable:
         for row in rows:
             for index, value in enumerate(row):
                 fieldname = self.field_names[index]
-                if (
-                    value == "None"
-                    and (none_val := self.none_format.get(fieldname)) is not None
-                ):
-                    value = none_val
                 if fieldname in self.max_width:
                     widths[index] = max(
                         widths[index],
@@ -2493,11 +2490,6 @@ class PrettyTable:
             lines = value.split("\n")
             new_lines: list[str] = []
             for line in lines:
-                if (
-                    line == "None"
-                    and (none_val := self.none_format.get(field)) is not None
-                ):
-                    line = none_val
                 if _str_block_width(line) > width:
                     line = "\n".join(
                         wcwidth.wrap(

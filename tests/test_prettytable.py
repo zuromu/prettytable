@@ -81,9 +81,15 @@ class TestNoneOption:
 +---------+---------+---------+---------+
 | Field 1 | Field 2 | Field 3 | Field 4 |
 +---------+---------+---------+---------+
-| value 1 |   N/A   |   N/A   |         |
+| value 1 |   N/A   |   None  |         |
 +---------+---------+---------+---------+
 """.strip()
+
+    def test_replace_none_does_not_replace_literal_none(self) -> None:
+        table = PrettyTable(["Value"], none_format="missing")
+        table.add_rows([[None], ["None"]])
+        output = table.get_string(header=False, border=False)
+        assert [line.strip() for line in output.splitlines()] == ["missing", "None"]
 
     def test_replace_none_by_col(self) -> None:
         table = PrettyTable(["Field 1", "Field 2", "Field 3"])
