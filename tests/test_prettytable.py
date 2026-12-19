@@ -1049,6 +1049,29 @@ class TestColumnFormattingfromDict:
 +---------+----------------------+---------+------------+---------+------------+
 """.strip()
 
+    def test_max_width_wraps_header(self) -> None:
+        table = PrettyTable()
+        table.field_names = ["one", " ".join(["two"] * 20)]
+        table.add_row(["three", "four"])
+        table.max_width = 10
+
+        assert table.get_string() == """
++-------+------------+
+|  one  |  two two   |
+|       |  two two   |
+|       |  two two   |
+|       |  two two   |
+|       |  two two   |
+|       |  two two   |
+|       |  two two   |
+|       |  two two   |
+|       |  two two   |
+|       |  two two   |
++-------+------------+
+| three |    four    |
++-------+------------+
+""".strip()
+
     def test_max_width(
         self,
     ) -> None:
