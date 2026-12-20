@@ -2554,13 +2554,12 @@ class PrettyTable:
 
         # If only preserve_internal_border is true, then we just appended
         # a vertical character at the end when we wanted a space
-        if not options["border"] and options["preserve_internal_border"]:
-            bits[-1].pop()
-            bits[-1].append(" ")
-
         # If vrules is FRAME, then we just appended a space at the end
         # of the last field, when we really want a vertical character
         for y in range(row_height):
+            if not options["border"] and options["preserve_internal_border"]:
+                bits[y].pop()
+                bits[y].append(" ")
             if options["border"] and options["vrules"] == VRuleStyle.FRAME:
                 bits[y].pop()
                 bits[y].append(options["vertical_char"])
