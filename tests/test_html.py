@@ -186,6 +186,18 @@ class TestHtmlOutput:
 </table>
 """.strip()
 
+    def test_html_output_non_string_attribute_value(
+        self, helper_table: PrettyTable
+    ) -> None:
+        result = helper_table.get_html_string(attributes={"border": 1})
+        assert '<table border="1">' in result
+
+    def test_html_output_formatted_non_string_attribute_value(
+        self, helper_table: PrettyTable
+    ) -> None:
+        result = helper_table.get_html_string(attributes={"border": 1}, format=True)
+        assert 'border="1"' in result
+
     def test_html_output_without_escaped_header(
         self, empty_helper_table: PrettyTable
     ) -> None:
