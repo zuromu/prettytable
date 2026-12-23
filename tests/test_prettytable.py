@@ -411,6 +411,15 @@ class TestAlignment:
         assert "a" not in table._align
         assert "c" not in table._align
 
+    def test_align_and_valign_kept_when_field_names_set_later(self) -> None:
+        expected = PrettyTable(["a", "b"], valign="b", align={"a": "l"})
+        table = PrettyTable(valign="b", align={"a": "l"})
+        table.field_names = ["a", "b"]
+        assert table.valign == expected.valign
+        assert {field: table.align[field] for field in table.field_names} == {
+            field: expected.align[field] for field in expected.field_names
+        }
+
 
 class TestOptionOverride:
     """Make sure all options are properly overwritten by get_string."""

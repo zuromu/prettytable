@@ -516,9 +516,8 @@ class PrettyTable:
             "custom_format",
             "none_format",
         ):
-            setattr(
-                self, attr, (self._kwargs[attr] or {}) if attr in self._kwargs else {}
-            )
+            if self._kwargs.get(attr) is not None:
+                setattr(self, attr, self._kwargs[attr])
 
     def _justify(self, text: str, width: int, align: AlignType) -> str:
         import wcwidth
@@ -871,7 +870,8 @@ class PrettyTable:
                     self._align.pop(old_name, None)
         elif self._align:
             for field_name in self._field_names:
-                self._align[field_name] = self._align[BASE_ALIGN_VALUE]
+                if field_name not in self._align:
+                    self._align[field_name] = self._align[BASE_ALIGN_VALUE]
         else:
             self.align = "c"
         if self._valign and old_names:
@@ -881,7 +881,9 @@ class PrettyTable:
                 if old_name not in val:
                     self._valign.pop(old_name, None)
         else:
-            self.valign = "t"
+            for field_name in self._field_names:
+                if field_name not in self._valign:
+                    self._valign[field_name] = "t"
 
     def _align_callback(self, field_name, old_value, new_value):
         """Callback to call validators if dict attrs are modified.
