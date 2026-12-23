@@ -36,6 +36,24 @@ class TestHtmlConstructor:
         assert table.field_names == ["a", "b"]
         assert table.rows == [["1", "-"]]
 
+    def test_html_body_row_headers_are_data(self) -> None:
+        """<th> row labels in the body are data, not a new header. See #620"""
+        # Arrange
+        html = """<table>
+  <thead><tr><th></th><th>city</th><th>pop</th></tr></thead>
+  <tbody>
+    <tr><th>0</th><td>Adelaide</td><td>1</td></tr>
+    <tr><th>1</th><td>Perth</td><td>2</td></tr>
+  </tbody>
+</table>"""
+
+        # Act
+        table = from_html_one(html)
+
+        # Assert
+        assert table.field_names == ["", "city", "pop"]
+        assert table.rows == [["0", "Adelaide", "1"], ["1", "Perth", "2"]]
+
 
 class TestHtmlOutput:
     def test_html_output(self, helper_table: PrettyTable) -> None:

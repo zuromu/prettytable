@@ -3223,7 +3223,10 @@ def _make_table_handler():
                     appends = self.max_row_width - len(row[0])
                     row[0].extend(["-"] * appends)
 
-                if row[1]:
+                if row[1] and not table.field_names:
+                    # A <th> row is the header row only while no header has been
+                    # read yet. Later <th> rows are row headers in the body and
+                    # their cells belong to the data.
                     self.make_fields_unique(row[0])
                     table.field_names = row[0]
                 else:
